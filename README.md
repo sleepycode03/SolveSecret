@@ -6,6 +6,9 @@
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
 ![PyQt4](https://img.shields.io/badge/GUI-PyQt4-41CD52?style=flat-square&logo=qt&logoColor=white)
 
+
+<sub>최초 개발: 2019.07.22</sub>
+
 </div>
 
 ---
