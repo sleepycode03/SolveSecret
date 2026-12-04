@@ -12,6 +12,14 @@
 
 ---
 
+## 📸 실행 화면
+
+| 초기 메인 화면 | 평문 암호화 실행 |
+| :---: | :---: |
+| ![메인 화면](screenshots/main.png) | ![평문 암호화 실행](screenshots/encrypt.png) |
+
+---
+
 ## 📌 프로젝트 소개
 
 사용자 정의 치환(Substitution) 키 테이블을 직접 등록·관리하면서 평문을 암호화하거나 암호문을 복호화할 수 있는 **PyQt4 데스크톱 GUI 프로그램**입니다.
@@ -46,7 +54,8 @@
 
 ```text
 ├── SolveSecret.py     # PyQt4 메인 윈도우(MyDialog), 키 등록 서브 창(subKey) 및 변환 로직
-└── images/            # 프로그램 아이콘(Lock.png, Key.png) 및 UI 배경·버튼 리소스
+├── images/            # 프로그램 아이콘(Lock.png, Key.png) 및 UI 배경·버튼 리소스
+└── screenshots/       # 메인 화면 · 평문 암호화 실행 화면 캡처
 ```
 
 ---
