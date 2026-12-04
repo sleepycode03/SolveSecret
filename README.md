@@ -7,7 +7,7 @@
 ![PyQt4](https://img.shields.io/badge/GUI-PyQt4-41CD52?style=flat-square&logo=qt&logoColor=white)
 
 
-<sub>최초 개발: 2019.07.22</sub>
+<p><strong>📅 최초 개발: <code>2019.07.22</code></strong></p>
 
 </div>
 
