@@ -16,6 +16,38 @@ class MyDialog(QMainWindow):
         self.statusBar().showMessage('준비')
         self.setMinimumSize(1000, 500)
         self.setMaximumSize(1000, 500)
+        self.setStyleSheet("""
+            QMainWindow {
+                background-color: #f6f8fa;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QLabel {
+                color: #1e293b;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QPushButton {
+                background-color: #ffffff;
+                color: #1e293b;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QPushButton:hover {
+                background-color: #f1f5f9;
+                border-color: #94a3b8;
+            }
+            QTextEdit, QListWidget {
+                background-color: #ffffff;
+                color: #0f172a;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                padding: 6px;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QListWidget::item {
+                padding: 4px 6px;
+            }
+        """)
 
 
 #-----------------------------------------------------------------------------------------------------------------------------        
@@ -38,16 +70,18 @@ class MyDialog(QMainWindow):
 
         self.MainSecretBtn = QPushButton('암호문 복호화', self) #버튼 객체 생성
         self.MainSecretBtn.setToolTip('<b>암호문 복호화</b>') #커서를 가져다 대면 메시지 출력
-        self.MainSecretBtn.resize(300,70) #사이즈 변경
-        self.MainSecretBtn.move(100, 300) #좌표로 이동
+        self.MainSecretBtn.resize(290, 64) #사이즈 변경
+        self.MainSecretBtn.move(110, 305) #좌표로 이동
         self.MainSecretBtn.setFont(font)
+        self.MainSecretBtn.setStyleSheet("background-color: rgba(255, 255, 255, 235); border: 1.5px solid #cbd5e1; border-radius: 10px; font-weight: bold;")
         self.MainSecretBtn.clicked.connect(self.btnClicked) #눌려졌을 때 이벤트 처리
 
         self.MainSolveBtn = QPushButton('평문 암호화', self)
         self.MainSolveBtn.setToolTip('<b>평문 암호화</b>')
-        self.MainSolveBtn.resize(300,70)
-        self.MainSolveBtn.move(600, 300)
+        self.MainSolveBtn.resize(290, 64)
+        self.MainSolveBtn.move(600, 305)
         self.MainSolveBtn.setFont(font)
+        self.MainSolveBtn.setStyleSheet("background-color: rgba(255, 255, 255, 235); border: 1.5px solid #cbd5e1; border-radius: 10px; font-weight: bold;")
         self.MainSolveBtn.clicked.connect(self.btnClicked2)
 
         self.MainImage = QLabel(self)
@@ -56,157 +90,167 @@ class MyDialog(QMainWindow):
         self.MainImage.move(400, 50)
         self.MainImage.setPixmap(pixmap)
 
-        self.SecretLabel = QLabel('복  호  화',self)
-        self.SecretLabel.setFont(QFont('', 45))
-        self.SecretLabel.resize(400, 60)
-        self.SecretLabel.move(350, 30)
+        self.SecretLabel = QLabel('복 호 화', self)
+        self.SecretLabel.setFont(QFont('Malgun Gothic', 24, QFont.Bold))
+        self.SecretLabel.setAlignment(Qt.AlignCenter)
+        self.SecretLabel.resize(300, 50)
+        self.SecretLabel.move(350, 26)
         self.SecretLabel.hide()
 
         self.getSecret = QTextEdit(self)
-        self.getSecret.resize(700,40)
-        self.getSecret.move(150, 110)
+        self.getSecret.resize(700, 44)
+        self.getSecret.move(150, 102)
+        self.getSecret.setFont(QFont('Malgun Gothic', 11))
         self.getSecret.hide()
 
-        self.SecretHelp = QLabel('↑여기에 입력해 주세요',self)
-        self.SecretHelp.move(150,155)
-        self.SecretHelp.resize(170, 30)
-        self.SecretHelp.setFont(QFont('', 10))
+        self.SecretHelp = QLabel('↑ 여기에 변환할 문장을 입력해 주세요', self)
+        self.SecretHelp.move(152, 152)
+        self.SecretHelp.resize(260, 26)
+        self.SecretHelp.setFont(QFont('Malgun Gothic', 9))
+        self.SecretHelp.setStyleSheet("color: #64748b;")
         self.SecretHelp.hide()
         
         self.SecretKeyBtn = QPushButton('Modify key list', self)
-        self.SecretKeyBtn.move(0, 200)
-        self.SecretKeyBtn.resize(150, 50)
-        self.SecretKeyBtn.setFont(QFont('', 15))
+        self.SecretKeyBtn.move(18, 194)
+        self.SecretKeyBtn.resize(118, 42)
+        self.SecretKeyBtn.setFont(QFont('Malgun Gothic', 10))
         self.SecretKeyBtn.clicked.connect(self.ModifyClicked)
         self.SecretKeyBtn.hide()
 
         self.SecretStart = QPushButton('Start', self)
-        self.SecretStart.move(0, 250)
-        self.SecretStart.resize(150, 50)
-        self.SecretStart.setFont(QFont('', 15))
+        self.SecretStart.move(18, 246)
+        self.SecretStart.resize(118, 42)
+        self.SecretStart.setFont(QFont('Malgun Gothic', 11, QFont.Bold))
+        self.SecretStart.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 6px;")
         self.SecretStart.clicked.connect(self.startBuild)
         self.SecretStart.hide()
 
         self.SecretShowLabel = QListWidget(self)
-        self.SecretShowLabel.resize(700, 300)
-        self.SecretShowLabel.move(150, 200)
-        self.SecretShowLabel.setFont(QFont('',15))
+        self.SecretShowLabel.resize(700, 275)
+        self.SecretShowLabel.move(150, 194)
+        self.SecretShowLabel.setFont(QFont('Malgun Gothic', 12))
         self.SecretShowLabel.addItem('123')
         self.SecretShowLabel.hide()
 
         self.KeyLabel = QLabel('Keys', self)
-        self.KeyLabel.move(450, 25)
-        self.KeyLabel.resize(150, 60)
-        self.KeyLabel.setFont(QFont('', 40))
+        self.KeyLabel.move(350, 26)
+        self.KeyLabel.resize(300, 50)
+        self.KeyLabel.setFont(QFont('Malgun Gothic', 24, QFont.Bold))
+        self.KeyLabel.setAlignment(Qt.AlignCenter)
         self.KeyLabel.hide()
 
         MyDialog.KeyList = QListWidget(self)
-        MyDialog.KeyList.resize(700, 350)
-        MyDialog.KeyList.move(150, 150)
-        MyDialog.KeyList.setFont(QFont('',15))
+        MyDialog.KeyList.resize(700, 340)
+        MyDialog.KeyList.move(150, 120)
+        MyDialog.KeyList.setFont(QFont('Malgun Gothic', 11))
         MyDialog.KeyList.addItem('a:b,b:c,c:d,d:e,e:f,f:g,g:h,h:i,i:j,j:k,k:l,l:m,m:n,n:o,o:p,p:q,q:r,r:s,s:t,t:u,u:v,v:w,w:x,x:y,y:z,z:a')
         MyDialog.KeyList.itemClicked.connect(self.listClicked)
         MyDialog.KeyList.hide()
 
         self.addKey = QPushButton('add Key', self)
-        self.addKey.resize(150, 50)    
-        self.addKey.move(0,150)
-        self.addKey.setFont(QFont('', 15))
+        self.addKey.resize(118, 42)    
+        self.addKey.move(18, 120)
+        self.addKey.setFont(QFont('Malgun Gothic', 10))
         self.addKey.clicked.connect(self.addKeyClicked)
         self.addKey.hide()
 
         self.deleteKey = QPushButton('delete Key', self)
-        self.deleteKey.resize(150, 50)
-        self.deleteKey.move(0, 200)
-        self.deleteKey.setFont(QFont('', 15))
+        self.deleteKey.resize(118, 42)
+        self.deleteKey.move(18, 172)
+        self.deleteKey.setFont(QFont('Malgun Gothic', 10))
         self.deleteKey.clicked.connect(self.DeleteKey)
         self.deleteKey.hide()
 
         self.deleteAll = QPushButton('delete All', self)
-        self.deleteAll.resize(150, 50)
-        self.deleteAll.move(0, 250)
-        self.deleteAll.setFont(QFont('', 15))
+        self.deleteAll.resize(118, 42)
+        self.deleteAll.move(18, 224)
+        self.deleteAll.setFont(QFont('Malgun Gothic', 10))
         self.deleteAll.clicked.connect(self.deleteAllClicked)
         self.deleteAll.hide()
 
         self.SolveLabel = QLabel('암 호 화', self)
-        self.SolveLabel.setFont(QFont('', 45))
-        self.SolveLabel.move(350, 30)
-        self.SolveLabel.resize(400, 60)
+        self.SolveLabel.setFont(QFont('Malgun Gothic', 24, QFont.Bold))
+        self.SolveLabel.setAlignment(Qt.AlignCenter)
+        self.SolveLabel.move(350, 26)
+        self.SolveLabel.resize(300, 50)
         self.SolveLabel.hide()
 
         self.getSolve = QTextEdit(self)
-        self.getSolve.resize(700, 40)
-        self.getSolve.move(150, 110)
+        self.getSolve.resize(700, 44)
+        self.getSolve.move(150, 102)
+        self.getSolve.setFont(QFont('Malgun Gothic', 11))
         self.getSolve.hide()
 
-        self.SolveHelp = QLabel('↑여기에 입력해 주세요', self)
-        self.SolveHelp.setFont(QFont('', 10))
-        self.SolveHelp.resize(170, 50)
-        self.SolveHelp.move(150, 155)
+        self.SolveHelp = QLabel('↑ 여기에 변환할 문장을 입력해 주세요', self)
+        self.SolveHelp.setFont(QFont('Malgun Gothic', 9))
+        self.SolveHelp.setStyleSheet("color: #64748b;")
+        self.SolveHelp.resize(260, 26)
+        self.SolveHelp.move(152, 152)
         self.SolveHelp.hide()
 
         self.SolveKeyBtn = QPushButton('Modify key list', self)
-        self.SolveKeyBtn.resize(150, 50)
-        self.SolveKeyBtn.move(0, 200)
-        self.SolveKeyBtn.setFont(QFont('', 15))
+        self.SolveKeyBtn.resize(118, 42)
+        self.SolveKeyBtn.move(18, 194)
+        self.SolveKeyBtn.setFont(QFont('Malgun Gothic', 10))
         self.SolveKeyBtn.clicked.connect(self.SolveModifyClicked)
         self.SolveKeyBtn.hide()
 
         self.SolveStart = QPushButton('Start', self)
-        self.SolveStart.resize(150, 50)
-        self.SolveStart.move(0, 250)
-        self.SolveStart.setFont(QFont('', 15))
+        self.SolveStart.resize(118, 42)
+        self.SolveStart.move(18, 246)
+        self.SolveStart.setFont(QFont('Malgun Gothic', 11, QFont.Bold))
+        self.SolveStart.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 6px;")
         self.SolveStart.clicked.connect(self.SolveStartClicked)
         self.SolveStart.hide()
 
         self.ShowSolveLabel = QListWidget(self)
-        self.ShowSolveLabel.resize(700, 300)
-        self.ShowSolveLabel.move(150, 200)
-        self.ShowSolveLabel.setFont(QFont('', 15))
+        self.ShowSolveLabel.resize(700, 275)
+        self.ShowSolveLabel.move(150, 194)
+        self.ShowSolveLabel.setFont(QFont('Malgun Gothic', 12))
         self.ShowSolveLabel.hide()
 
         self.SolveKeyLabel = QLabel('Keys', self)
-        self.SolveKeyLabel.move(400, 25)
-        self.SolveKeyLabel.resize(150, 60)
-        self.SolveKeyLabel.setFont(QFont('', 40))
+        self.SolveKeyLabel.move(350, 26)
+        self.SolveKeyLabel.resize(300, 50)
+        self.SolveKeyLabel.setFont(QFont('Malgun Gothic', 24, QFont.Bold))
+        self.SolveKeyLabel.setAlignment(Qt.AlignCenter)
         self.SolveKeyLabel.hide()
 
         MyDialog.SolveKeyList = QListWidget(self)
-        MyDialog.SolveKeyList.move(150, 150)
-        MyDialog.SolveKeyList.resize(700, 350)
-        MyDialog.SolveKeyList.setFont(QFont('', 15))
+        MyDialog.SolveKeyList.move(150, 120)
+        MyDialog.SolveKeyList.resize(700, 340)
+        MyDialog.SolveKeyList.setFont(QFont('Malgun Gothic', 11))
         MyDialog.SolveKeyList.addItem('b:a,c:b,d:c,e:d,f:e,g:f,h:g,i:h,j:i,k:j,l:k,m:l,n:m,o:n,p:o,q:p,r:q,s:r,t:s,u:t,v:u,w:v,x:w,y:x,z:y,a:z')
         MyDialog.SolveKeyList.itemClicked.connect(self.SolveItemClicked)
         MyDialog.SolveKeyList.hide()
 
         self.SolveAddKey = QPushButton('addKey', self)
-        self.SolveAddKey.move(0, 150)
-        self.SolveAddKey.resize(150, 50)
-        self.SolveAddKey.setFont(QFont('', 15))
+        self.SolveAddKey.move(18, 120)
+        self.SolveAddKey.resize(118, 42)
+        self.SolveAddKey.setFont(QFont('Malgun Gothic', 10))
         self.SolveAddKey.clicked.connect(self.SolveAddKeyClicked)
         self.SolveAddKey.hide()
 
         self.SolveDeleteKey = QPushButton('delete key', self)
-        self.SolveDeleteKey.move(0, 200)
-        self.SolveDeleteKey.resize(150, 50)
-        self.SolveDeleteKey.setFont(QFont('', 15))
+        self.SolveDeleteKey.move(18, 172)
+        self.SolveDeleteKey.resize(118, 42)
+        self.SolveDeleteKey.setFont(QFont('Malgun Gothic', 10))
         self.SolveDeleteKey.clicked.connect(self.SolveDeleteKeyClicked)
         self.SolveDeleteKey.hide()
 
         self.SolveDeleteAll = QPushButton('delete All', self)
-        self.SolveDeleteAll.move(0, 250)
-        self.SolveDeleteAll.resize(150,50)
-        self.SolveDeleteAll.setFont(QFont('', 15))
+        self.SolveDeleteAll.move(18, 224)
+        self.SolveDeleteAll.resize(118, 42)
+        self.SolveDeleteAll.setFont(QFont('Malgun Gothic', 10))
         self.SolveDeleteAll.clicked.connect(self.SolveDeleteAllClicked)
         self.SolveDeleteAll.hide()
 
         self.BackButton = QPushButton(self)
-        self.BackButton.move(0, 0)
-        self.BackButton.resize(50, 50)
+        self.BackButton.move(18, 16)
+        self.BackButton.resize(42, 42)
         self.BackButton.setIcon(QIcon(QPixmap('images/back.png')))
-        self.BackButton.setIconSize(QSize(50, 50))
-        self.BackButton.setStyleSheet("background-color: white")
+        self.BackButton.setIconSize(QSize(26, 26))
+        self.BackButton.setStyleSheet("background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;")
         # self.BackButton.setStyleSheet("border-image: url(images/back.png); background-color:white;") #background image 설정
         self.BackButton.clicked.connect(self.MainBackClicked)
         self.BackButton.hide()
