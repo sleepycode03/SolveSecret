@@ -12,6 +12,7 @@ class MyDialog(QMainWindow):
 
         self.setWindowTitle('Secret Master') 
         self.setGeometry(600,400,self.WINDOW_WIDTH, self.WINDOW_HEIGHT) #위치, 크기
+        self.setWindowIcon(QIcon('images/Lock.png'))
         self.statusBar().showMessage('준비')
         self.setMinimumSize(1000, 500)
         self.setMaximumSize(1000, 500)
@@ -63,38 +64,31 @@ class MyDialog(QMainWindow):
         MyDialog.MainWindowState = 'FirstMain'
 
         self.BackGround = QLabel(self)
-        self.BackGround.setStyleSheet("background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;")
-        self.BackGround.resize(840, 380)
-        self.BackGround.move(80, 50)
+        self.BackGround.setPixmap(QPixmap('images/BackGround.jpg'))
+        self.BackGround.resize(1000,500)
+        self.BackGround.move(0, 0)
 
         self.MainSecretBtn = QPushButton('암호문 복호화', self) #버튼 객체 생성
         self.MainSecretBtn.setToolTip('<b>암호문 복호화</b>') #커서를 가져다 대면 메시지 출력
-        self.MainSecretBtn.resize(270, 58) #사이즈 변경
-        self.MainSecretBtn.move(190, 315) #좌표로 이동
+        self.MainSecretBtn.resize(290, 64) #사이즈 변경
+        self.MainSecretBtn.move(110, 305) #좌표로 이동
         self.MainSecretBtn.setFont(QFont('Malgun Gothic', 12, QFont.Bold))
-        self.MainSecretBtn.setStyleSheet("background-color: #ffffff; color: #1e293b; border: 1.5px solid #cbd5e1; border-radius: 10px;")
+        self.MainSecretBtn.setStyleSheet("background-color: rgba(255, 255, 255, 235); color: #1e293b; border: 1.5px solid #cbd5e1; border-radius: 10px;")
         self.MainSecretBtn.clicked.connect(self.btnClicked) #눌려졌을 때 이벤트 처리
 
         self.MainSolveBtn = QPushButton('평문 암호화', self)
         self.MainSolveBtn.setToolTip('<b>평문 암호화</b>')
-        self.MainSolveBtn.resize(270, 58)
-        self.MainSolveBtn.move(540, 315)
+        self.MainSolveBtn.resize(290, 64)
+        self.MainSolveBtn.move(600, 305)
         self.MainSolveBtn.setFont(QFont('Malgun Gothic', 12, QFont.Bold))
-        self.MainSolveBtn.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 10px;")
+        self.MainSolveBtn.setStyleSheet("background-color: rgba(255, 255, 255, 235); color: #1e293b; border: 1.5px solid #cbd5e1; border-radius: 10px;")
         self.MainSolveBtn.clicked.connect(self.btnClicked2)
 
         self.MainImage = QLabel(self)
-        self.MainImage.resize(620, 170)
-        self.MainImage.move(190, 100)
-        self.MainImage.setAlignment(Qt.AlignCenter)
-        self.MainImage.setStyleSheet("background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; color: #0f172a;")
-        self.MainImage.setText(
-            "<div style='text-align:center;'>"
-            "<span style='display:inline-block; background:#dbeafe; color:#1d4ed8; font-size:11px; font-weight:bold; padding:4px 10px; border-radius:10px;'>SUBSTITUTION CIPHER</span>"
-            "<h1 style='margin:10px 0 6px 0; font-size:28px; color:#0f172a;'>Secret Master</h1>"
-            "<p style='margin:0; font-size:13px; color:#64748b;'>사용자 정의 치환 키 테이블을 등록해 평문을 암호화하거나 암호문을 복호화합니다</p>"
-            "</div>"
-        )
+        pixmap = QPixmap('images/MainLock.png')
+        self.MainImage.resize(200, 200)
+        self.MainImage.move(400, 50)
+        self.MainImage.setPixmap(pixmap)
 
         self.SecretLabel = QLabel('복 호 화', self)
         self.SecretLabel.setFont(QFont('Malgun Gothic', 24, QFont.Bold))
